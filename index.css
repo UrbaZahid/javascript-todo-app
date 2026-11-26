@@ -5,13 +5,32 @@ body{
     font-style: normal;
     font-variation-settings:
         "wdth" 100;
-    background-color: rgba(235, 176, 144, 0.1);
+    background-color: #FAF7F4;
 }
-header h2{
-    border: 1px solid rgb(167, 79, 20);
+header{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #eeb696;
+}
+
+header svg{
+     background-color: #B85C25;
+     color: white;
+     border-radius: 6px;
+     padding: 2px;
+}
+.app-title h3{
+    margin: 0px;
     border-radius: 12px;
-    padding: 6px;
-    color: rgb(167, 79, 20);
+    color: #6b3616;
+}
+.app-title p{
+    margin: 0px;
+    font-size: small;
+    color: rgb(103, 101, 101);
+    margin-bottom: 5px;
 }
 .NewTask{
     /* border: 1px solid black; */
@@ -19,14 +38,19 @@ header h2{
     justify-content:space-between;
     align-items: center;
     border-radius: 20px;
-    background-color: rgb(167, 79, 20);
+    background-color: #B85C25;
     color: white;
+    margin-top: 8px;
 }
 .NewTask p{
-    padding:12px;
+    padding-left: 12px;
 }
 .NewTask svg{
-    padding: 12px;
+    padding: 10px; 
+    background-color: #D17A43;
+    border-radius: 12px;
+    margin-right: 12px;
+
 }
 .overlay{
     display: none;
@@ -35,7 +59,7 @@ header h2{
     position: fixed;
     inset: 0px;
     backdrop-filter: blur(5px);
-    
+    z-index: 1;
 }
 .addTask{
     border: 1px solid rgb(159, 75, 19);
@@ -85,8 +109,17 @@ header h2{
     background-color: rgba(235, 176, 144, 0.4);
     margin: 6px 0px;
 }
-.taskListContainer h2{
+.my-tasks{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.my-tasks h3{
+    margin: 0px;
      color: rgb(167, 79, 20);
+}
+.my-tasks svg{
+    color:rgb(167, 79, 20);
 }
 .task{
     display: flex;
@@ -97,9 +130,25 @@ header h2{
     padding: 6px;
 }
 .task input{
-     height: 22px;
-     width: 22px;
-     margin: 0px 12px;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #B85C25;
+    border-radius: 12px;
+}
+.markasCompleted:checked{
+    background-color: #B85C25;
+}
+.markasCompleted:checked::before {
+    content: "";
+    height: 12px;
+    width: 8px;
+    display: inline-block;
+    margin-left: 3px;
+    border-bottom: 2px solid white;
+    border-right: 2px solid white;
+    transform: rotate(40deg);
+    z-index: -1;
 }
 .taskValues{
     margin-top: 0px;
@@ -108,11 +157,43 @@ header h2{
 }
 
 .task p{
-    margin: 0px;
+    margin: 0px 2px;
+}
+.task p:nth-of-type(1){
+   font-weight: bold;
+   font-size: large;
+}
+.task p:nth-of-type(2){
+   font-size: small;
+   color: grey;
 }
  .EditIcon {
     margin-left: auto;
-
+    color: #6b3616;
+    border-radius: 30%;
+    background-color: #e19d7e69;
+    height: 24px;
+}
+ .EditIcon svg,.DeleteIcon svg{
+    width: 18px;
+    height: 18px;
+    padding: 3px;
+ }
+  .DeleteIcon {
+    color: #c13838;
+    border-radius: 30%;
+    background-color: #e19d7e69;
+    height: 24px;
+    margin-left: 4px;
+}
+.CompletedTasksContainer{
+    border: 1px solid rgb(167, 79, 20);
+    border-radius: 12px;
+    background-color: #e1dedc;
+}
+.CompletedTasksContainer h3{
+    margin: 6px 12px;
+    color: rgb(167, 79, 20);
 }
 .completed{
     text-decoration: line-through;
@@ -133,5 +214,29 @@ header h2{
 @media (max-width:380px) {
     .addTask{
         width: 80%;
+    }
+    .my-tasks h3{
+        font-size: large;
+    }
+    .my-tasks svg{
+         height: 18px;
+         width: 18px;
+    }
+    .CompletedTasksContainer h3{
+        font-size: large;
+    }
+    .task p:nth-of-type(1){
+        font-size: medium;
+    }
+    .task p:nth-of-type(2){
+        font-size: x-small;
+    }
+    .NewTask p{
+        font-size: smaller;
+    }
+    .NewTask svg{
+        padding: 6px; 
+        height: 16px;
+        width: 16px;
     }
 }

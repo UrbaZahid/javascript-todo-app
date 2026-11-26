@@ -44,11 +44,13 @@ function taskCreation(task_obj){
                 </div>`
             
             let markasCompleted = task.querySelector(".markasCompleted")
+            let EditIcon = task.querySelector(".EditIcon")
             if(task_obj.completed){
                 markasCompleted.checked=true;
                 CompletedTasks.appendChild(task)
                 let taskText = task.querySelectorAll(".taskValues p");
-                taskText[1].classList.add("completed")
+                taskText[0].classList.add("completed")
+                EditIcon.style.visibility="hidden";
             }
             else{
                 taskList.appendChild(task)
@@ -61,13 +63,15 @@ function taskCreation(task_obj){
                     task_obj.completed=true;
                     CompletedTasks.appendChild(task)
                     let taskText = task.querySelectorAll(".taskValues p");
-                    taskText[1].classList.add("completed")
+                    taskText[0].classList.add("completed")
+                    EditIcon.style.visibility="hidden";
                 }
                 if (!markasCompleted.checked) {
                     task_obj.completed=false;
                     taskList.appendChild(task)
                     let taskText = task.querySelectorAll(".taskValues p");
-                    taskText[1].classList.remove("completed")
+                    taskText[0].classList.remove("completed")
+                    EditIcon.style.visibility="visible";
                 }
                 localStorage.setItem("tasks_array", JSON.stringify(tasks))
             })
